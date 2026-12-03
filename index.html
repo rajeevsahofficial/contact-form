@@ -311,7 +311,7 @@ textarea{min-height:92px;resize:vertical}
             </div>
             <div class="field span2">
               <label class="consent" for="consent">
-                <input type="checkbox" id="consent" name="Consent" value="Yes" required>
+                <input type="checkbox" id="consent" name="Consent" value="Yes" required checked>
                 <span>I confirm the information above is accurate and agree that Doon Group of Colleges may contact me about admissions, career counselling and related academic information. <span class="req">*</span></span>
               </label>
               <span class="msg">Tick the box to send your request.</span>
@@ -337,8 +337,10 @@ textarea{min-height:92px;resize:vertical}
 </div>
 
 <script>
-  // Paste your deployed Google Apps Script Web App URL here.
-  const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  // Formspree endpoint — replace YOUR_FORM_ID with the ID from your Formspree dashboard.
+  // Sign up free at https://formspree.io, create a form pointed at contact.admitbridge@gmail.com,
+  // and paste the form ID (e.g. "xkgwpqrz") below.
+  const SCRIPT_URL = "https://formspree.io/f/mpprazdp";
 
   const form = document.getElementById("form");
   const steps = [...form.querySelectorAll(".step")];
@@ -403,23 +405,28 @@ textarea{min-height:92px;resize:vertical}
 
   async function send(){
     errBox.style.display = "none";
-    if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")){
+    if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_FORM_ID")){
       errBox.style.display = "block";
-      errBox.innerHTML = "<strong>Setup needed:</strong> add your Google Apps Script Web App URL to SCRIPT_URL in this file.";
+      errBox.innerHTML = "<strong>Setup needed:</strong> sign up at <a href='https://formspree.io' target='_blank'>formspree.io</a>, create a form for <strong>contact.admitbridge@gmail.com</strong>, then replace <code>YOUR_FORM_ID</code> in SCRIPT_URL with your form ID.";
       return;
     }
     if (document.getElementById("hp").value) return;
 
-    const data = {};
+    const data = { _replyto: document.getElementById("email").value };
     new FormData(form).forEach((value, key) => {
-      if (key === "Consent" || key === "website" || value === "") return;
+      if (key === "website" || value === "") return;
       data[key] = data[key] ? data[key] + ", " + value : value;
     });
     data["Submitted At"] = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 
     next.disabled = back.disabled = true; next.textContent = "Sending…";
     try {
-      await fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const first = (data["Full Name"] || "").split(" ")[0];
       document.getElementById("doneTitle").textContent = first ? "Thank you, " + first : "Request received";
       form.style.display = "none";
