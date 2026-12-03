@@ -342,7 +342,7 @@
   // Formspree endpoint — replace YOUR_FORM_ID with the ID from your Formspree dashboard.
   // Sign up free at https://formspree.io, create a form pointed at contact.admitbridge@gmail.com,
   // and paste the form ID (e.g. "xkgwpqrz") below.
-  const SCRIPT_URL = "https://formspree.io/f/YOUR_FORM_ID";
+  const SCRIPT_URL = "https://formspree.io/f/mpprazdp";
 
   const form       = document.getElementById("form");
   const submitBtn  = document.getElementById("submitBtn");
@@ -394,7 +394,7 @@
 
     if (!validateAll()) return;
 
-    if (!SCRIPT_URL || SCRIPT_URL.includes("https://formspree.io/f/mpprazdp")) {
+    if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_FORM_ID")) {
       errBox.style.display = "block";
       errBox.innerHTML = "<strong>Setup needed:</strong> sign up at <a href='https://formspree.io' target='_blank' style='color:var(--danger)'>formspree.io</a>, create a form for <strong>contact.admitbridge@gmail.com</strong>, then replace <code>YOUR_FORM_ID</code> in SCRIPT_URL.";
       return;
