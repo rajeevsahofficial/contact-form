@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f38">
+<title>Career Counselling & Admission Guidance | Doon Group of Colleges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123f38;--forest-dk:#0b2b26;--gold-lt:#f6c477;--paper:#f6f2ea;--ink:#15302a;--body:#40564f;--muted:#6d7f79;--line:rgba(18,63,56,.16);--danger:#b3321f;--ok:#12623e}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+.side{background:var(--forest);color:#fff;padding:44px 36px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font-size:13px;font-weight:600;color:var(--gold-lt)}
+.side h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:33px;line-height:1.12;margin:22px 0 14px;letter-spacing:-.01em}
+.side p{color:rgba(255,255,255,.74);font-size:14px;max-width:34ch}
+.steps{list-style:none;margin-top:34px}
+.steps li{display:flex;align-items:center;gap:14px;padding:11px 0;color:rgba(255,255,255,.5);font-size:14px;font-weight:500;position:relative}
+.steps li::before{content:"";position:absolute;left:13px;top:-50%;height:100%;width:2px;background:rgba(255,255,255,.14)}
+.steps li:first-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;background:var(--forest);position:relative;z-index:1;transition:.2s}
+.steps li.active{color:#fff}
+.steps li.active .dot{border-color:var(--gold-lt);background:var(--gold-lt);color:var(--forest)}
+.steps li.done{color:rgba(255,255,255,.85)}
+.steps li.done .dot{border-color:#7fc4a8;background:#7fc4a8;color:var(--forest)}
+.steps li.done::before,.steps li.active::before{background:#7fc4a8}
+.side-foot{margin-top:auto;font-size:13px;color:rgba(255,255,255,.7);line-height:1.8}
+.side-foot a{color:#fff;font-weight:600;text-decoration:none}
+.side-foot a:hover{text-decoration:underline}
+.main{padding:44px 40px 56px;display:flex;flex-direction:column;justify-content:center}
+.stage{max-width:580px;width:100%;margin:0 auto}
+.step{display:none}
+.step.show{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.step h2,.done-card h2{font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.2;color:var(--forest);letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 26px}
+.req-note{font-size:12px;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.span2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;min-width:0}
+label,.legend{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+.req{color:var(--danger)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#9aaaa5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(18,63,56,.14)}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23123f38' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;cursor:pointer}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.field.bad input,.field.bad select,.field.bad .consent{border-color:var(--danger)}
+.msg{display:none;font-size:12px;color:var(--danger);margin-top:5px;font-weight:500}
+.field.bad .msg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:block;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--body);background:#fff;transition:.15s}
+.chip:hover span{border-color:var(--forest)}
+.chip input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+.chip input:focus-visible+span{outline:3px solid rgba(201,146,42,.55);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:15px;background:#efe9dc;border:1.5px solid transparent;border-radius:10px;font-size:14px;color:var(--body);cursor:pointer;line-height:1.55}
+.consent input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--forest);padding:0}
+.nav{display:flex;gap:12px;margin-top:30px}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:14px 24px;cursor:pointer;border:1.5px solid transparent;transition:.15s}
+.btn-primary{background:var(--forest);color:#fff;flex:1;box-shadow:0 8px 22px rgba(18,63,56,.22)}
+.btn-primary:hover:not(:disabled){background:var(--forest-dk)}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:transparent;color:var(--forest);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--forest)}
+.btn:focus-visible{outline:3px solid rgba(201,146,42,.6);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.err-box{display:none;margin-top:14px;padding:13px 15px;border-radius:10px;background:#fff2f0;color:var(--danger);border:1px solid #f1bbb4;font-size:14px;font-weight:500}
+.done-card{display:none}
+.tick{width:52px;height:52px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:20px}
+.done-card h2{font-size:28px;margin-bottom:8px}
+.done-card p{color:var(--body);max-width:44ch}
+.mobile-head{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .mobile-head{display:block;background:var(--forest);color:#fff;padding:22px 20px 18px}
+  .mobile-head .brand{display:block;margin-bottom:6px}
+  .mobile-head h1{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.15;margin-bottom:14px}
+  .bar{height:5px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:25%;background:var(--gold-lt);transition:width .3s}
+  .bar-txt{font-size:12px;color:rgba(255,255,255,.75);margin-top:7px}
+  .main{padding:26px 18px 44px}
+  .step h2{font-size:23px}
+}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="mobile-head">
+  <span class="brand">Doon Group of Colleges</span>
+  <h1>Career counselling and admission guidance</h1>
+  <div class="bar"><i id="mBar"></i></div>
+  <div class="bar-txt" id="mTxt">Step 1 of 4</div>
+</div>
+
+<div class="shell">
+  <aside class="side">
+    <span class="brand">Doon Group of Colleges</span>
+    <h1>Find the right course, with someone who knows the answers</h1>
+    <p>Tell us about your education and interests. Our counselling team will call you about courses, eligibility, admissions and career options.</p>
+    <ol class="steps" id="steps">
+      <li class="active"><span class="dot">1</span>Contact details</li>
+      <li><span class="dot">2</span>Academic background</li>
+      <li><span class="dot">3</span>Course and career goals</li>
+      <li><span class="dot">4</span>Guidance and consent</li>
+    </ol>
+    <div class="side-foot">
+      Need an answer today?<br>
+      <a href="tel:+911234567890">+91 12345 67890</a><br>
+      <a href="mailto:admissions@dooncolleges.ac.in">admissions@dooncolleges.ac.in</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="stage">
+      <form id="form" novalidate>
+        <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+        <!-- 1 -->
+        <section class="step show">
+          <h2>How can we reach you?</h2>
+          <p class="sub">We'll use these details to contact you about your enquiry. Fields marked <span class="req">*</span> are required.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full name <span class="req">*</span></label>
+              <input id="fullName" name="Full Name" autocomplete="name" required maxlength="100" placeholder="Your full name">
+              <span class="msg">Enter your full name.</span>
+            </div>
+            <div class="field">
+              <label for="guardian">Father's or guardian's name <span class="opt">(optional)</span></label>
+              <input id="guardian" name="Father / Guardian Name" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile number <span class="req">*</span></label>
+              <input id="mobile" name="Mobile Number" inputmode="numeric" autocomplete="tel-national" required maxlength="10" placeholder="10-digit number, without +91">
+              <span class="msg">Enter a valid 10-digit mobile number.</span>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp number <span class="opt">(optional)</span></label>
+              <input id="whatsapp" name="WhatsApp Number" inputmode="numeric" maxlength="10" placeholder="If different from mobile">
+              <span class="msg">Enter a valid 10-digit number.</span>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input id="email" name="Email Address" type="email" autocomplete="email" required placeholder="you@example.com">
+              <span class="msg">Enter a valid email address.</span>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth <span class="opt">(optional)</span></label>
+              <input id="dob" name="Date of Birth" type="date" autocomplete="bday">
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="opt">(optional)</span></label>
+              <select id="gender" name="Gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option><option>Other</option></select>
+            </div>
+            <div class="field">
+              <label for="state">State <span class="req">*</span></label>
+              <input id="state" name="State" required placeholder="Uttarakhand" autocomplete="address-level1">
+              <span class="msg">Enter your state.</span>
+            </div>
+            <div class="field">
+              <label for="city">District or city <span class="req">*</span></label>
+              <input id="city" name="District / City" required placeholder="Dehradun" autocomplete="address-level2">
+              <span class="msg">Enter your district or city.</span>
+            </div>
+            <div class="field">
+              <label for="address">Locality or town <span class="opt">(optional)</span></label>
+              <input id="address" name="Address" autocomplete="street-address">
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section class="step">
+          <h2>Your academic background</h2>
+          <p class="sub">This helps us suggest courses you're eligible for.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="qualification">Highest qualification <span class="req">*</span></label>
+              <select id="qualification" name="Highest Qualification" required>
+                <option value="">Select</option><option>Class 10th</option><option>Class 12th</option><option>Diploma</option><option>Undergraduate</option><option>Graduate</option><option>Postgraduate</option><option>Other</option>
+              </select>
+              <span class="msg">Select your qualification.</span>
+            </div>
+            <div class="field">
+              <label for="stream">Stream or subject <span class="req">*</span></label>
+              <select id="stream" name="Stream / Subject" required>
+                <option value="">Select</option><option>Science (PCB)</option><option>Science (PCM)</option><option>Agriculture</option><option>Commerce</option><option>Arts / Humanities</option><option>Other</option><option>Not applicable</option>
+              </select>
+              <span class="msg">Select your stream.</span>
+            </div>
+            <div class="field">
+              <label for="passingYear">Passing year <span class="req">*</span></label>
+              <select id="passingYear" name="Passing Year" required>
+                <option value="">Select</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021 or earlier</option><option>Currently studying</option>
+              </select>
+              <span class="msg">Select your passing year.</span>
+            </div>
+            <div class="field">
+              <label for="marks">Percentage or CGPA <span class="opt">(optional)</span></label>
+              <input id="marks" name="Percentage / CGPA" placeholder="78% or 7.8 CGPA">
+            </div>
+            <div class="field">
+              <label for="lastCourse">Current or last class or course <span class="opt">(optional)</span></label>
+              <input id="lastCourse" name="Current / Last Class or Course" placeholder="Class 12, B.Sc.">
+            </div>
+            <div class="field">
+              <label for="board">Board or university <span class="opt">(optional)</span></label>
+              <input id="board" name="Board / University" placeholder="CBSE, State Board">
+            </div>
+            <div class="field span2">
+              <label for="school">School or college name <span class="opt">(optional)</span></label>
+              <input id="school" name="School / College Name">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section class="step">
+          <h2>Your course and career goals</h2>
+          <p class="sub">Tell us what you'd like to study and where you want it to lead.</p>
+          <div class="grid">
+            <div class="field span2">
+              <label for="course">Preferred course at Doon <span class="req">*</span></label>
+              <select id="course" name="Preferred Course" required>
+                <option value="">Select a course</option><option>B.Sc. Agriculture</option><option>M.Sc. Agriculture</option><option>B.Sc. Forestry</option><option>B.Sc. Horticulture</option><option>BPT (Bachelor of Physiotherapy)</option><option>B.Pharma</option><option>D.Pharma</option><option>Paramedical Courses</option><option>B.Ed. / Education</option><option>Other</option><option>Not sure – need counselling</option>
+              </select>
+              <span class="msg">Select a course, or choose "Not sure".</span>
+            </div>
+            <div class="field">
+              <label for="session">Admission session</label>
+              <select id="session" name="Preferred Admission Session"><option value="">Select</option><option>2026–27</option><option>2027–28</option><option>Not decided</option></select>
+            </div>
+            <div class="field">
+              <label for="hostel">Do you need a hostel?</label>
+              <select id="hostel" name="Hostel Requirement"><option value="">Select</option><option>Yes</option><option>No</option><option>Need more information</option></select>
+            </div>
+            <div class="field">
+              <label for="applied">Applied to any other college?</label>
+              <select id="applied" name="Applied to Another College"><option value="">Select</option><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="field">
+              <label for="courseDetails">Specific course or college question <span class="opt">(optional)</span></label>
+              <input id="courseDetails" name="Specific Course Question">
+            </div>
+            <div class="field span2">
+              <span class="legend" id="sl">Career areas that interest you</span>
+              <div class="chips" role="group" aria-labelledby="sl">
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Healthcare"><span>Healthcare</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Agriculture"><span>Agriculture</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Pharmacy"><span>Pharmacy</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Education"><span>Education</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Government jobs"><span>Government jobs</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Research"><span>Research</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Private sector"><span>Private sector</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Entrepreneurship"><span>Entrepreneurship</span></label>
+                <label class="chip"><input type="checkbox" name="Career Sectors" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </div>
+            <div class="field span2">
+              <label for="goal">Long-term career goal <span class="opt">(optional)</span></label>
+              <textarea id="goal" name="Long-term Career Goal" placeholder="What do you hope to achieve?"></textarea>
+            </div>
+            <div class="field span2">
+              <label for="reason">Why does this course interest you? <span class="opt">(optional)</span></label>
+              <textarea id="reason" name="Reason for Course Interest"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section class="step">
+          <h2>What would you like to know?</h2>
+          <p class="sub">Choose any topics, and tell us how to reach you.</p>
+          <div class="grid">
+            <div class="field span2">
+              <span class="legend" id="gl">Guidance needed</span>
+              <div class="chips" role="group" aria-labelledby="gl">
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Course selection and eligibility"><span>Courses and eligibility</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Admission process"><span>Admission process</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Fees and scholarships"><span>Fees and scholarships</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Hostel and accommodation"><span>Hostel</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Placement opportunities"><span>Placements</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Career opportunities"><span>Career options</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Higher education"><span>Higher education</span></label>
+                <label class="chip"><input type="checkbox" name="Guidance Required" value="Entrance examination guidance"><span>Entrance exams</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="mode">Preferred counselling mode</label>
+              <select id="mode" name="Preferred Counselling Mode"><option value="">Select</option><option>Phone call</option><option>WhatsApp</option><option>In-person</option><option>Online meeting</option></select>
+            </div>
+            <div class="field">
+              <label for="time">Best time to call</label>
+              <select id="time" name="Preferred Call Time"><option value="">Select</option><option>10 AM – 12 PM</option><option>12 PM – 2 PM</option><option>2 PM – 4 PM</option><option>4 PM – 6 PM</option></select>
+            </div>
+            <div class="field span2">
+              <label for="questions">Questions for our team <span class="opt">(optional)</span></label>
+              <textarea id="questions" name="Questions for Counselling Team" placeholder="We'll answer each one when we call."></textarea>
+            </div>
+            <div class="field span2">
+              <label class="consent" for="consent">
+                <input type="checkbox" id="consent" name="Consent" value="Yes" required>
+                <span>I confirm the information above is accurate and agree that Doon Group of Colleges may contact me about admissions, career counselling and related academic information. <span class="req">*</span></span>
+              </label>
+              <span class="msg">Tick the box to send your request.</span>
+            </div>
+          </div>
+          <p class="note">We use your details only for counselling and admission enquiries.</p>
+          <div id="errBox" class="err-box" role="alert"></div>
+        </section>
+
+        <div class="nav">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="next">Continue</button>
+        </div>
+      </form>
+
+      <div class="done-card" id="doneCard" role="status" aria-live="polite">
+        <div class="tick"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M6 13.5l5 5L20 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 id="doneTitle">Request received</h2>
+        <p>A counsellor will call you within 24 hours on the number you gave. For anything urgent, call <a href="tel:+911234567890" style="color:var(--forest);font-weight:600">+91 12345 67890</a>.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Paste your deployed Google Apps Script Web App URL here.
+  const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  const form = document.getElementById("form");
+  const steps = [...form.querySelectorAll(".step")];
+  const nodes = [...document.querySelectorAll("#steps li")];
+  const next = document.getElementById("next"), back = document.getElementById("back");
+  const errBox = document.getElementById("errBox");
+  const NEXT_LABEL = "Continue", SEND_LABEL = "Send my request";
+  let cur = 0;
+
+  ["mobile","whatsapp"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => { el.value = el.value.replace(/\D/g,"").slice(0,10); });
+  });
+
+  function bad(el){
+    if (el.type === "checkbox") return !el.checked;
+    const v = el.value.trim();
+    if (el.required && !v) return true;
+    if (el.id === "mobile" && !/^[6-9]\d{9}$/.test(v)) return true;
+    if (el.id === "whatsapp" && v && !/^[6-9]\d{9}$/.test(v)) return true;
+    if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return true;
+    return false;
+  }
+  function validateStep(i){
+    let first = null;
+    steps[i].querySelectorAll("input:not([type=checkbox]), select, textarea, #consent").forEach(el => {
+      if (el.id === "hp" || !(el.required || el.id === "whatsapp")) return;
+      const b = bad(el);
+      el.closest(".field").classList.toggle("bad", b);
+      if (b && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  const clear = e => {
+    const f = e.target.closest(".field");
+    if (f && f.classList.contains("bad") && !bad(e.target)) f.classList.remove("bad");
+  };
+  form.addEventListener("input", clear);
+  form.addEventListener("change", clear);
+
+  function show(i){
+    cur = i;
+    steps.forEach((s,k) => s.classList.toggle("show", k === i));
+    nodes.forEach((n,k) => {
+      n.classList.toggle("active", k === i);
+      n.classList.toggle("done", k < i);
+      n.querySelector(".dot").textContent = k < i ? "✓" : k + 1;
+    });
+    back.hidden = i === 0;
+    next.textContent = i === steps.length - 1 ? SEND_LABEL : NEXT_LABEL;
+    document.getElementById("mBar").style.width = ((i + 1) / steps.length * 100) + "%";
+    document.getElementById("mTxt").textContent = "Step " + (i + 1) + " of " + steps.length;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  back.addEventListener("click", () => show(cur - 1));
+  next.addEventListener("click", () => {
+    if (!validateStep(cur)) return;
+    cur < steps.length - 1 ? show(cur + 1) : send();
+  });
+  form.addEventListener("submit", e => { e.preventDefault(); next.click(); });
+
+  async function send(){
+    errBox.style.display = "none";
+    if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")){
+      errBox.style.display = "block";
+      errBox.innerHTML = "<strong>Setup needed:</strong> add your Google Apps Script Web App URL to SCRIPT_URL in this file.";
+      return;
+    }
+    if (document.getElementById("hp").value) return;
+
+    const data = {};
+    new FormData(form).forEach((value, key) => {
+      if (key === "Consent" || key === "website" || value === "") return;
+      data[key] = data[key] ? data[key] + ", " + value : value;
+    });
+    data["Submitted At"] = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+    next.disabled = back.disabled = true; next.textContent = "Sending…";
+    try {
+      await fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      const first = (data["Full Name"] || "").split(" ")[0];
+      document.getElementById("doneTitle").textContent = first ? "Thank you, " + first : "Request received";
+      form.style.display = "none";
+      document.getElementById("doneCard").style.display = "block";
+      nodes.forEach(n => { n.classList.remove("active"); n.classList.add("done"); n.querySelector(".dot").textContent = "✓"; });
+      document.getElementById("mBar").style.width = "100%";
+      document.getElementById("mTxt").textContent = "Submitted";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err){
+      errBox.style.display = "block";
+      errBox.textContent = "We couldn't send your request. Check your internet connection and try again, or call us directly.";
+      next.textContent = SEND_LABEL;
+    } finally {
+      next.disabled = back.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
